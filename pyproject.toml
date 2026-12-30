@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tempmailcheck"
+version = "1.0.0"
+description = "Official Python client for the TempMailCheck API: detect disposable, invalid and undeliverable email addresses."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ganesh Bagaria", email = "support@tempmailcheck.com" }]
+keywords = [
+    "tempmailcheck",
+    "disposable email",
+    "temporary email",
+    "burner email",
+    "throwaway email",
+    "email validation",
+    "email verification",
+    "fake signup",
+    "fraud prevention",
+    "django",
+    "api client",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Framework :: Django",
+    "Topic :: Communications :: Email",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+django = ["Django>=3.2"]
+
+[project.urls]
+Homepage = "https://tempmailcheck.com"
+Documentation = "https://tempmailcheck.com/docs"
+Repository = "https://github.com/TempMailCheck-com/tempmailcheck-python"
+Issues = "https://github.com/TempMailCheck-com/tempmailcheck-python/issues"
+Changelog = "https://github.com/TempMailCheck-com/tempmailcheck-python/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tempmailcheck"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["django.*"]
+ignore_missing_imports = true
